@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Automatio",
+        "description": "Create an API key at {keys_url}. For tasks, allow agent runs for the key.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "It starts with aut_."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Automatio does not accept this key.",
+      "cannot_connect": "Automatio could not be reached, or refused the call. Try again in a minute."
+    },
+    "abort": {
+      "already_configured": "This key is already set up.",
+      "reauth_successful": "The new key is saved."
+    }
+  },
+  "exceptions": {
+    "not_set_up": {
+      "message": "Automatio is not set up. Add it under Settings, Devices & services."
+    }
+  },
+  "services": {
+    "run_task": {
+      "name": "Run task",
+      "description": "Gives a task to an Automatio agent and waits for its answer. It can take minutes and spends credits of your account.",
+      "fields": {
+        "goal": {
+          "name": "Goal",
+          "description": "What the agent should do, in plain words, with every fact it needs."
+        },
+        "max_wait_minutes": {
+          "name": "Longest wait",
+          "description": "After this time the action returns the status running. The task itself goes on in Automatio."
+        }
+      }
+    },
+    "search_web": {
+      "name": "Search the web",
+      "description": "Returns titles, addresses and short texts of the pages found.",
+      "fields": {
+        "query": {
+          "name": "Query",
+          "description": "What to search for."
+        },
+        "max_results": {
+          "name": "Results",
+          "description": "How many to return."
+        },
+        "country": {
+          "name": "Country",
+          "description": "Two letters. Leave it out for a general search."
+        },
+        "language": {
+          "name": "Language",
+          "description": "Two letters. Leave it out for a general search."
+        }
+      }
+    },
+    "read_page": {
+      "name": "Read page",
+      "description": "Returns the title and the text of a web page as Markdown.",
+      "fields": {
+        "url": {
+          "name": "Address",
+          "description": "The address of the page."
+        },
+        "max_characters": {
+          "name": "Longest text",
+          "description": "Longer texts are cut here."
+        }
+      }
+    }
+  }
+}

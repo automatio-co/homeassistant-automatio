@@ -1,0 +1,12 @@
+{
+  "domain": "automatio",
+  "name": "Automatio",
+  "codeowners": ["@automatio-co"],
+  "config_flow": true,
+  "documentation": "https://github.com/automatio-co/homeassistant-automatio",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/automatio-co/homeassistant-automatio/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

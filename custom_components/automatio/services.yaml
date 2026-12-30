@@ -1,0 +1,51 @@
+run_task:
+  fields:
+    goal:
+      required: true
+      example: "Which bins are collected in Tallinn, Kalamaja, next week? Answer in one sentence."
+      selector:
+        text:
+          multiline: true
+    max_wait_minutes:
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 60
+          unit_of_measurement: min
+search_web:
+  fields:
+    query:
+      required: true
+      example: "power cut Tallinn today"
+      selector:
+        text:
+    max_results:
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 10
+    country:
+      example: "ee"
+      selector:
+        text:
+    language:
+      example: "en"
+      selector:
+        text:
+read_page:
+  fields:
+    url:
+      required: true
+      example: "https://example.com"
+      selector:
+        text:
+          type: url
+    max_characters:
+      default: 10000
+      selector:
+        number:
+          min: 100
+          max: 200000
+          mode: box

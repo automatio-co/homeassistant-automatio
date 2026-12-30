@@ -1,0 +1,7 @@
+{
+  "services": {
+    "run_task": { "service": "mdi:robot-outline" },
+    "search_web": { "service": "mdi:magnify" },
+    "read_page": { "service": "mdi:text-box-outline" }
+  }
+}
