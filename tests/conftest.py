@@ -3,6 +3,9 @@ import pytest
 from homeassistant.const import CONF_API_KEY
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+# Imported before Home Assistant starts, so that "custom_components" is this folder.
+from custom_components.automatio import api
+
 API = "https://automatio.ai/api/v1"
 
 
@@ -13,7 +16,7 @@ def _custom(enable_custom_integrations):
 
 @pytest.fixture(autouse=True)
 def _no_waiting(monkeypatch):
-    monkeypatch.setattr("custom_components.automatio.api.POLL_SECONDS", 0)
+    monkeypatch.setattr(api, "POLL_SECONDS", 0)
 
 
 @pytest.fixture
