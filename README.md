@@ -38,7 +38,7 @@ actions:
 
 [![Open this repository in HACS on your Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=automatio-co&repository=homeassistant-automatio&category=integration)
 
-1. Press the button above and download **Automatio**. Without the button: in HACS, open the menu, choose **Custom repositories**, add `https://github.com/automatio-co/homeassistant-automatio` as an integration and download **Automatio**. Or copy `custom_components/automatio` into your `custom_components` folder.
+1. In HACS, search for **Automatio** and download it. If the search does not find it, press the button above. Without HACS, copy `custom_components/automatio` into your `custom_components` folder.
 2. Restart Home Assistant.
 3. Create an API key at [automatio.ai/integrations](https://automatio.ai/integrations?tab=api-keys). For tasks, allow agent runs for the key.
 4. Go to **Settings, Devices & services, Add integration**, choose **Automatio** and enter the key.
