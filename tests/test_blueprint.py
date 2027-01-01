@@ -72,6 +72,8 @@ async def test_ask_at_a_set_time(hass, config_dir, entry, aioclient_mock, result
         assert hass.states.get(hass.states.async_entity_ids("automation")[0]).state == "on"
         async_fire_time_changed(hass, at + timedelta(seconds=1))
         await hass.async_block_till_done(wait_background_tasks=True)
+        # Ends the timer of the next day.
+        await hass.services.async_call("automation", "turn_off", {"entity_id": "all"}, blocking=True)
     start = next(c for c in aioclient_mock.mock_calls if c[0].lower() == "post")
     assert start[2]["goal"].startswith("Which bins go out?")
     assert ("NOTHING" in start[2]["goal"]) is only_news
