@@ -58,6 +58,6 @@ actions:
 
 To remove it, delete the entry under **Devices & services**, then the download in HACS.
 
-The integration speaks English, German, Dutch, French and Spanish.
+The integration speaks English, German, Dutch, French and Spanish. Translation: corrections welcome, as an issue here.
 
 Questions: support@automatio.ai. License: MIT.
