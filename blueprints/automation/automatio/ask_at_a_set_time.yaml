@@ -1,0 +1,119 @@
+blueprint:
+  name: Ask the web at a set time and get the answer on your phone
+  description: >
+    On the days and at the time you choose, an Automatio agent looks something
+    up on the web and the answer comes to your phone. For example: which bins go
+    out tomorrow, a power cut announced for your street, the pollen outlook for
+    your town.
+
+
+    Needs the Automatio integration from HACS. Each run spends credits of your
+    Automatio account.
+  domain: automation
+  source_url: https://github.com/automatio-co/homeassistant-automatio/blob/main/blueprints/automation/automatio/ask_at_a_set_time.yaml
+  author: Automatio
+  homeassistant:
+    min_version: 2026.3.0
+  input:
+    question:
+      name: Question
+      description: >
+        In plain words, with every fact the agent needs, such as your street and
+        town. It goes to automatio.ai as you write it, together with today's date.
+      selector:
+        text:
+          multiline: true
+    at:
+      name: Time
+      default: "19:00:00"
+      selector:
+        time:
+    days:
+      name: Days
+      default: [sun]
+      selector:
+        select:
+          multiple: true
+          mode: list
+          options:
+            - label: Monday
+              value: mon
+            - label: Tuesday
+              value: tue
+            - label: Wednesday
+              value: wed
+            - label: Thursday
+              value: thu
+            - label: Friday
+              value: fri
+            - label: Saturday
+              value: sat
+            - label: Sunday
+              value: sun
+    phone:
+      name: Phone
+      description: A device with the Home Assistant app.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    title:
+      name: Title of the message
+      default: Automatio
+      selector:
+        text:
+    only_news:
+      name: Stay silent when there is nothing to report
+      description: For questions like "Is a power cut announced for my street this week?"
+      default: false
+      selector:
+        boolean:
+    more_actions:
+      name: More to do with the answer
+      description: Optional. The text is in the variable "answer", for example to read it out on a speaker.
+      default: []
+      selector:
+        action:
+
+mode: single
+max_exceeded: silent
+
+triggers:
+  - trigger: time
+    at: !input at
+
+conditions:
+  - condition: time
+    weekday: !input days
+
+actions:
+  - variables:
+      question: !input question
+      only_news: !input only_news
+      title: !input title
+  - alias: Ask Automatio
+    action: automatio.run_task
+    data:
+      goal: >-
+        {{ question }}
+
+        Today is {{ now().strftime('%Y-%m-%d') }}. Look it up on the web. Answer
+        in the language of the question, in at most three short sentences of plain
+        text, without links or formatting.
+        {{ 'If there is nothing to report, answer with the one word NOTHING.' if only_news else '' }}
+    response_variable: task
+  - variables:
+      answer: >-
+        {{ task.answer | trim if task.status == 'completed' and task.answer | trim
+           else 'No answer this time (' ~ task.status ~ ').' }}
+  - if: "{{ only_news and answer | upper | regex_replace('[^A-Z]', '') == 'NOTHING' }}"
+    then:
+      - stop: Nothing to report.
+  - alias: Send the answer to the phone
+    domain: mobile_app
+    type: notify
+    device_id: !input phone
+    title: "{{ title }}"
+    message: "{{ answer }}"
+  - choose: []
+    default: !input more_actions

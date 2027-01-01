@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Automatio",
+        "description": "Erstelle einen API-Schlüssel unter {keys_url}. Für Aufgaben muss der Schlüssel Agent runs erlauben.",
+        "data": {
+          "api_key": "API-Schlüssel"
+        },
+        "data_description": {
+          "api_key": "Er beginnt mit aut_."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Automatio nimmt diesen Schlüssel nicht an.",
+      "cannot_connect": "Automatio war nicht erreichbar oder hat den Aufruf abgelehnt. Versuche es in einer Minute noch einmal."
+    },
+    "abort": {
+      "already_configured": "Dieser Schlüssel ist schon eingerichtet.",
+      "reauth_successful": "Der neue Schlüssel ist gespeichert."
+    }
+  },
+  "exceptions": {
+    "not_set_up": {
+      "message": "Automatio ist nicht eingerichtet. Füge es unter Einstellungen, Geräte & Dienste hinzu."
+    }
+  },
+  "services": {
+    "run_task": {
+      "name": "Aufgabe ausführen",
+      "description": "Gibt einem Automatio-Agenten eine Aufgabe und wartet auf die Antwort. Das kann Minuten dauern und verbraucht Credits deines Kontos.",
+      "fields": {
+        "goal": {
+          "name": "Aufgabe",
+          "description": "Was der Agent tun soll, in einfachen Worten und mit allen Angaben, die er braucht."
+        },
+        "max_wait_minutes": {
+          "name": "Längste Wartezeit",
+          "description": "Danach gibt die Aktion den Status running zurück. Die Aufgabe selbst läuft in Automatio weiter."
+        }
+      }
+    },
+    "search_web": {
+      "name": "Im Web suchen",
+      "description": "Gibt Titel, Adressen und kurze Texte der gefundenen Seiten zurück.",
+      "fields": {
+        "query": {
+          "name": "Suchanfrage",
+          "description": "Wonach gesucht wird."
+        },
+        "max_results": {
+          "name": "Ergebnisse",
+          "description": "Wie viele zurückgegeben werden."
+        },
+        "country": {
+          "name": "Land",
+          "description": "Zwei Buchstaben, zum Beispiel de. Für eine allgemeine Suche leer lassen."
+        },
+        "language": {
+          "name": "Sprache",
+          "description": "Zwei Buchstaben, zum Beispiel de. Für eine allgemeine Suche leer lassen."
+        }
+      }
+    },
+    "read_page": {
+      "name": "Seite lesen",
+      "description": "Gibt Titel und Text einer Webseite als Markdown zurück.",
+      "fields": {
+        "url": {
+          "name": "Adresse",
+          "description": "Die Adresse der Seite."
+        },
+        "max_characters": {
+          "name": "Längster Text",
+          "description": "Längere Texte werden hier abgeschnitten."
+        }
+      }
+    }
+  }
+}

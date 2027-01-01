@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Automatio",
+        "description": "Crea una clave API en {keys_url}. Para las tareas, la clave debe permitir Agent runs.",
+        "data": {
+          "api_key": "Clave API"
+        },
+        "data_description": {
+          "api_key": "Empieza por aut_."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Automatio no acepta esta clave.",
+      "cannot_connect": "No se pudo conectar con Automatio, o rechazó la llamada. Inténtalo de nuevo en un minuto."
+    },
+    "abort": {
+      "already_configured": "Esta clave ya está configurada.",
+      "reauth_successful": "La nueva clave está guardada."
+    }
+  },
+  "exceptions": {
+    "not_set_up": {
+      "message": "Automatio no está configurado. Añádelo en Ajustes, Dispositivos y servicios."
+    }
+  },
+  "services": {
+    "run_task": {
+      "name": "Ejecutar una tarea",
+      "description": "Da una tarea a un agente de Automatio y espera su respuesta. Puede tardar minutos y gasta créditos de tu cuenta.",
+      "fields": {
+        "goal": {
+          "name": "Tarea",
+          "description": "Lo que debe hacer el agente, con palabras sencillas y todos los datos que necesita."
+        },
+        "max_wait_minutes": {
+          "name": "Espera máxima",
+          "description": "Pasado este tiempo, la acción devuelve el estado running. La tarea continúa en Automatio."
+        }
+      }
+    },
+    "search_web": {
+      "name": "Buscar en la web",
+      "description": "Devuelve títulos, direcciones y textos breves de las páginas encontradas.",
+      "fields": {
+        "query": {
+          "name": "Búsqueda",
+          "description": "Qué buscar."
+        },
+        "max_results": {
+          "name": "Resultados",
+          "description": "Cuántos devolver."
+        },
+        "country": {
+          "name": "País",
+          "description": "Dos letras, por ejemplo es. Déjalo vacío para una búsqueda general."
+        },
+        "language": {
+          "name": "Idioma",
+          "description": "Dos letras, por ejemplo es. Déjalo vacío para una búsqueda general."
+        }
+      }
+    },
+    "read_page": {
+      "name": "Leer una página",
+      "description": "Devuelve el título y el texto de una página web en Markdown.",
+      "fields": {
+        "url": {
+          "name": "Dirección",
+          "description": "La dirección de la página."
+        },
+        "max_characters": {
+          "name": "Longitud máxima",
+          "description": "Los textos más largos se cortan aquí."
+        }
+      }
+    }
+  }
+}

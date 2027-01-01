@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Automatio",
+        "description": "Maak een API-sleutel op {keys_url}. Voor taken moet de sleutel Agent runs toestaan.",
+        "data": {
+          "api_key": "API-sleutel"
+        },
+        "data_description": {
+          "api_key": "Hij begint met aut_."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Automatio accepteert deze sleutel niet.",
+      "cannot_connect": "Automatio was niet bereikbaar of weigerde de aanroep. Probeer het over een minuut opnieuw."
+    },
+    "abort": {
+      "already_configured": "Deze sleutel is al ingesteld.",
+      "reauth_successful": "De nieuwe sleutel is opgeslagen."
+    }
+  },
+  "exceptions": {
+    "not_set_up": {
+      "message": "Automatio is niet ingesteld. Voeg het toe onder Instellingen, Apparaten & diensten."
+    }
+  },
+  "services": {
+    "run_task": {
+      "name": "Taak uitvoeren",
+      "description": "Geeft een Automatio-agent een taak en wacht op het antwoord. Dat kan minuten duren en kost credits van je account.",
+      "fields": {
+        "goal": {
+          "name": "Taak",
+          "description": "Wat de agent moet doen, in gewone woorden en met alle gegevens die hij nodig heeft."
+        },
+        "max_wait_minutes": {
+          "name": "Langste wachttijd",
+          "description": "Daarna geeft de actie de status running terug. De taak zelf gaat door in Automatio."
+        }
+      }
+    },
+    "search_web": {
+      "name": "Zoeken op het web",
+      "description": "Geeft titels, adressen en korte teksten van de gevonden pagina's terug.",
+      "fields": {
+        "query": {
+          "name": "Zoekopdracht",
+          "description": "Waar naar gezocht wordt."
+        },
+        "max_results": {
+          "name": "Resultaten",
+          "description": "Hoeveel er worden teruggegeven."
+        },
+        "country": {
+          "name": "Land",
+          "description": "Twee letters, bijvoorbeeld nl. Laat leeg voor een algemene zoekopdracht."
+        },
+        "language": {
+          "name": "Taal",
+          "description": "Twee letters, bijvoorbeeld nl. Laat leeg voor een algemene zoekopdracht."
+        }
+      }
+    },
+    "read_page": {
+      "name": "Pagina lezen",
+      "description": "Geeft de titel en de tekst van een webpagina terug als Markdown.",
+      "fields": {
+        "url": {
+          "name": "Adres",
+          "description": "Het adres van de pagina."
+        },
+        "max_characters": {
+          "name": "Langste tekst",
+          "description": "Langere teksten worden hier afgekapt."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Automatio",
+        "description": "Créez une clé API sur {keys_url}. Pour les tâches, la clé doit autoriser Agent runs.",
+        "data": {
+          "api_key": "Clé API"
+        },
+        "data_description": {
+          "api_key": "Elle commence par aut_."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Automatio n'accepte pas cette clé.",
+      "cannot_connect": "Automatio est injoignable ou a refusé l'appel. Réessayez dans une minute."
+    },
+    "abort": {
+      "already_configured": "Cette clé est déjà configurée.",
+      "reauth_successful": "La nouvelle clé est enregistrée."
+    }
+  },
+  "exceptions": {
+    "not_set_up": {
+      "message": "Automatio n'est pas configuré. Ajoutez-le dans Paramètres, Appareils et services."
+    }
+  },
+  "services": {
+    "run_task": {
+      "name": "Exécuter une tâche",
+      "description": "Donne une tâche à un agent Automatio et attend sa réponse. Cela peut prendre plusieurs minutes et consomme des crédits de votre compte.",
+      "fields": {
+        "goal": {
+          "name": "Tâche",
+          "description": "Ce que l'agent doit faire, avec des mots simples et toutes les informations nécessaires."
+        },
+        "max_wait_minutes": {
+          "name": "Attente maximale",
+          "description": "Passé ce délai, l'action renvoie le statut running. La tâche continue dans Automatio."
+        }
+      }
+    },
+    "search_web": {
+      "name": "Chercher sur le web",
+      "description": "Renvoie les titres, les adresses et de courts textes des pages trouvées.",
+      "fields": {
+        "query": {
+          "name": "Recherche",
+          "description": "Ce qu'il faut chercher."
+        },
+        "max_results": {
+          "name": "Résultats",
+          "description": "Combien en renvoyer."
+        },
+        "country": {
+          "name": "Pays",
+          "description": "Deux lettres, par exemple fr. Laissez vide pour une recherche générale."
+        },
+        "language": {
+          "name": "Langue",
+          "description": "Deux lettres, par exemple fr. Laissez vide pour une recherche générale."
+        }
+      }
+    },
+    "read_page": {
+      "name": "Lire une page",
+      "description": "Renvoie le titre et le texte d'une page web en Markdown.",
+      "fields": {
+        "url": {
+          "name": "Adresse",
+          "description": "L'adresse de la page."
+        },
+        "max_characters": {
+          "name": "Longueur maximale",
+          "description": "Les textes plus longs sont coupés ici."
+        }
+      }
+    }
+  }
+}

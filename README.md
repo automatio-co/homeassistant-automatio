@@ -10,9 +10,15 @@ Ask an AI agent something from an automation and use the answer in the next step
 | `automatio.search_web` | Searches the web | `results`: `title`, `url`, `description` |
 | `automatio.read_page` | Reads a page as Markdown | `title`, `text`, `cut` |
 
+## Ready-made automation
+
+[![Import the blueprint into your Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fautomatio-co%2Fhomeassistant-automatio%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fautomatio%2Fask_at_a_set_time.yaml)
+
+**Ask the web at a set time and get the answer on your phone.** You fill in the question, the time, the days and the phone; there is no YAML to write. It can stay silent when there is nothing to report ("Is a power cut announced for my street this week?"), and it can hand the answer to more actions, for example a speaker. Install the integration first.
+
 ## Example
 
-Every Sunday evening, find out which bins go out and send it to a phone:
+The same idea by hand. Every Sunday evening, find out which bins go out and send it to a phone:
 
 ```yaml
 alias: Bins this week
@@ -51,5 +57,7 @@ actions:
 - The agent cannot control your home.
 
 To remove it, delete the entry under **Devices & services**, then the download in HACS.
+
+The integration speaks English, German, Dutch, French and Spanish.
 
 Questions: support@automatio.ai. License: MIT.
