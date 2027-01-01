@@ -6,11 +6,12 @@ from pathlib import Path
 import homeassistant.components as components
 
 ROOT = Path(components.__path__[0])
-names, found = ["mobile_app", "cloud", "camera", "stream", "tts"], set()
+names, found = ["mobile_app", "conversation"], set()
 while names:
     name = names.pop()
     if name not in found:
         found.add(name)
-        names += json.loads((ROOT / name / "manifest.json").read_text()).get("dependencies", [])
+        manifest = json.loads((ROOT / name / "manifest.json").read_text())
+        names += manifest.get("dependencies", []) + manifest.get("after_dependencies", [])
 for name in sorted(found):
     print(*json.loads((ROOT / name / "manifest.json").read_text()).get("requirements", []), sep="\n")
