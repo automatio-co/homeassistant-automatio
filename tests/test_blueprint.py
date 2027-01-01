@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import pytest
 
+from homeassistant.components.mobile_app import device_action
 from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import async_fire_time_changed, async_mock_service
@@ -40,9 +41,13 @@ async def test_ask_at_a_set_time(hass, config_dir, entry, aioclient_mock, result
     more = async_mock_service(hass, "test", "speak")
     at = dt_util.now() + timedelta(minutes=5)
     with (
-        patch("homeassistant.components.mobile_app.device_action.webhook_id_from_device_id", return_value="w1"),
-        patch("homeassistant.components.mobile_app.device_action.get_notify_service", return_value="mobile_app_phone"),
-        patch("homeassistant.components.device_automation.helpers.async_validate_device_automation_config", side_effect=lambda hass, config, *_: config),
+        # The phone is not real; the step that talks to it goes through its real schema and code.
+        patch.object(device_action, "webhook_id_from_device_id", return_value="w1"),
+        patch.object(device_action, "get_notify_service", return_value="mobile_app_phone"),
+        patch(
+            "homeassistant.components.device_automation.action.async_validate_device_automation_config",
+            side_effect=lambda hass, config, *_: device_action.ACTION_SCHEMA(config),
+        ),
     ):
         assert await async_setup_component(
             hass,
